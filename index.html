@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RICKBLOX | Play. Create. Explore.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101114;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+header {
+  height: 65px;
+  background: #191a20;
+  border-bottom: 1px solid #303139;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: white;
+}
+
+.logo span {
+  color: #00a2ff;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: #c8c8d0;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: #00a2ff;
+}
+
+.profile {
+  background: #292b34;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+main {
+  display: flex;
+  height: calc(100vh - 65px);
+}
+
+.sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  background: #191a20;
+  padding: 25px 15px;
+  border-right: 1px solid #303139;
+}
+
+.sidebar h3 {
+  color: #777985;
+  font-size: 11px;
+  margin: 20px 10px 12px;
+}
+
+.side-link {
+  display: block;
+  padding: 13px;
+  color: #d5d5dc;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.side-link:hover,
+.side-link.active {
+  background: #292b34;
+  color: #00a2ff;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #075caa, #152d69, #22223b);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #d4e7ff;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 25px 0 15px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 17px;
+}
+
+.game-card {
+  background: #202127;
+  border: 1px solid #33343c;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: #00a2ff;
+}
+
+.game-image {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg, #1673a9, #4e8c48);
+}
+
+.game-card:nth-child(2) .game-image {
+  background: linear-gradient(135deg, #713dba, #d15b8a);
+}
+
+.game-card:nth-child(3) .game-image {
+  background: linear-gradient(135deg, #d08a26, #b84132);
+}
+
+.game-info {
+  padding: 14px;
+}
+
+.game-info h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.game-info p {
+  color: #999ba7;
+  font-size: 12px;
+}
+
+#gameScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #101114;
+  display: none;
+}
+
+#gameCanvas {
+  position: absolute;
+  inset: 0;
+}
+
+#gameHUD {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.hud-box {
+  background: #171923dd;
+  border: 1px solid #55596a;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+}
+
+#coinCount {
+  color: #ffcf40;
+  font-weight: bold;
+}
+
+#backButton {
+  pointer-events: auto;
+  background: #252832;
+  color: white;
+  border: 1px solid #55596a;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.controls {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #171923dd;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #ddd;
+  white-space: nowrap;
+}
+
+#startScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #101114;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.start-panel {
+  width: min(90%, 440px);
+  background: #1d1f27;
+  border: 1px solid #383b48;
+  border-radius: 18px;
+  padding: 35px;
+}
+
+.start-panel h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.start-panel h1 span {
+  color: #00a2ff;
+}
+
+.start-panel p {
+  color: #aeb0bc;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.primary {
+  background: #007fe5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.primary:hover {
+  background: #1598ff;
+}
+
+#winMessage {
+  display: none;
+  color: #ffcf40;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+@media(max-width:700px) {
+  nav { display: none; }
+  .sidebar { width: 65px; padding: 15px 5px; }
+  .sidebar h3 { display: none; }
+  .side-link {
+    font-size: 0;
+    text-align: center;
+    padding: 14px 3px;
+  }
+  .content { padding: 13px; }
+  .welcome { padding: 20px; }
+  .welcome h1 { font-size: 23px; }
+  .games { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .game-image { height: 100px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RICK<span>BLOX</span></div>
+
+  <nav>
+    <a onclick="showHome()">Home</a>
+    <a onclick="showGames()">Games</a>
+    <a onclick="comingSoon()">Avatar</a>
+    <a onclick="comingSoon()">Marketplace</a>
+    <a onclick="comingSoon()">Create</a>
+  </nav>
+
+  <div class="profile">👤 Guest Player</div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <h3>DISCOVER</h3>
+    <div class="side-link active" onclick="showHome()">🏠 Home</div>
+    <div class="side-link" onclick="showGames()">🎮 Games</div>
+
+    <h3>PERSONAL</h3>
+    <div class="side-link" onclick="comingSoon()">👤 Avatar</div>
+    <div class="side-link" onclick="comingSoon()">⭐ Favorites</div>
+    <div class="side-link" onclick="comingSoon()">👥 Friends</div>
+
+    <h3>CREATE</h3>
+    <div class="side-link" onclick="comingSoon()">🛠️ Studio</div>
+    <div class="side-link" onclick="comingSoon()">🛒 Marketplace</div>
+  </aside>
+
+  <section class="content" id="homePage">
+    <div class="welcome">
+      <h1>Welcome to RICKBLOX!</h1>
+      <p>Play games. Explore worlds. Make your own adventures.</p>
+    </div>
+
+    <h2 class="section-title">🔥 Featured Experiences</h2>
+
+    <div class="games">
+      <div class="game-card" onclick="launchGame()">
+        <div class="game-image">🌳</div>
+        <div class="game-info">
+          <h3>Coin Adventure</h3>
+          <p>Explore and collect coins</p>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="comingSoon()">
+        <div class="game-image">🏙️</div>
+        <div class="game-info">
+          <h3>City Life</h3>
+          <p>Coming soon</p>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="comingSoon()">
+        <div class="game-image">⚔️</div>
+        <div class="game-info">
+          <h3>Battle Arena</h3>
+          <p>Coming soon</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">🎮 About RICKBLOX</h2>
+    <p style="color:#aeb0bc;line-height:1.7;font-size:14px">
+      RICKBLOX is an independent gaming platform project.
+      More experiences, avatars and creator tools will be added
+      as development continues.
+    </p>
+  </section>
+</main>
+
+<div id="gameScreen">
+  <div id="gameCanvas"></div>
+
+  <div id="gameHUD">
+    <div class="hud-top">
+      <button id="backButton" onclick="exitGame()">← Back to RICKBLOX</button>
+      <div class="hud-box">🪙 Coins: <span id="coinCount">0</span>/15</div>
+    </div>
+
+    <div class="controls">
+      WASD / Arrow Keys = Move &nbsp; | &nbsp; SPACE = Jump
+    </div>
+  </div>
+
+  <div id="startScreen">
+    <div class="start-panel">
+      <h1>RICK<span>BLOX</span></h1>
+      <h2 style="margin:15px 0">🌳 Coin Adventure</h2>
+      <p>
+        Welcome to your first RICKBLOX experience.
+        Explore the world, jump around and collect all 15 coins!
+      </p>
+      <button class="primary" onclick="startGame()">PLAY NOW</button>
+      <div id="winMessage">🏆 YOU COLLECTED EVERY COIN!</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+let scene, camera, renderer;
+let player, coins = [];
+let started = false;
+let coinTotal = 0;
+let velocityY = 0;
+let grounded = true;
+let keys = {};
+
+const gameScreen = document.getElementById("gameScreen");
+const coinCount = document.getElementById("coinCount");
+const startScreen = document.getElementById("startScreen");
+
+function createWorld() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x80c9ff);
+  scene.fog = new THREE.Fog(0x80c9ff, 35, 100);
+
+  camera = new THREE.PerspectiveCamera(
+    65,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    200
+  );
+
+  renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled = true;
+
+  document.getElementById("gameCanvas").innerHTML = "";
+  document.getElementById("gameCanvas").appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x567044,2));
+
+  const sun = new THREE.DirectionalLight(0xffffff,2);
+  sun.position.set(10,20,10);
+  sun.castShadow = true;
+  scene.add(sun);
+
+  // Ground
+  const ground = new THREE.Mesh(
+    new THREE.BoxGeometry(100,1,100),
+    new THREE.MeshStandardMaterial({color:0x55a84e})
+  );
+  ground.position.y = -0.5;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Decorative trees
+  for(let i=0;i<35;i++) {
+    const x = Math.random()*70-35;
+    const z = Math.random()*70-35;
+
+    if(Math.abs(x)<5 && Math.abs(z)<5) continue;
+
+    const trunk = new THREE.Mesh(
+      new THREE.BoxGeometry(0.7,2,0.7),
+      new THREE.MeshStandardMaterial({color:0x79502d})
+    );
+    trunk.position.set(x,1,z);
+    scene.add(trunk);
+
+    const leaves = new THREE.Mesh(
+      new THREE.BoxGeometry(3,3,3),
+      new THREE.MeshStandardMaterial({color:0x208d43})
+    );
+    leaves.position.set(x,3.2,z);
+    scene.add(leaves);
+  }
+
+  // Platforms
+  const platformPositions = [
+    [8,2,-5],
+    [-9,3,-10],
+    [13,4,-18],
+    [-14,2,10],
+    [5,3,15]
+  ];
+
+  platformPositions.forEach(p => {
+    const block = new THREE.Mesh(
+      new THREE.BoxGeometry(5,0.6,5),
+      new THREE.MeshStandardMaterial({color:0x9c7449})
+    );
+    block.position.set(...p);
+    scene.add(block);
+  });
+
+  // Player character
+  player = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1,1.4,0.6),
+    new THREE.MeshStandardMaterial({color:0x1688ff})
+  );
+  body.position.y = 1.7;
+  body.castShadow = true;
+  player.add(body);
+
+  const head = new THREE.Mesh(
+    new THREE.BoxGeometry(0.9,0.9,0.9),
+    new THREE.MeshStandardMaterial({color:0xffc58d})
+  );
+  head.position.y = 2.85;
+  player.add(head);
+
+  const face = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5,0.12,0.04),
+    new THREE.MeshStandardMaterial({color:0x252525})
+  );
+  face.position.set(0,2.85,0.47);
+  player.add(face);
+
+  for(let side of [-1,1]) {
+    const arm = new THREE.Mesh(
+      new THREE.BoxGeometry(0.35,1.1,0.4),
+      new THREE.MeshStandardMaterial({color:0xffc58d})
+    );
+    arm.position.set(side*0.7,1.7,0);
+    player.add(arm);
+
+    const leg = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4,0.9,0.45),
+      new THREE.MeshStandardMaterial({color:0x292e48})
+    );
+    leg.position.set(side*0.25,0.65,0);
+    player.add(leg);
+  }
+
+  player.position.set(0,0,0);
+  scene.add(player);
+
+  // Collectible coins
+  const positions = [
+    [3,1,0],[-3,1,-5],[7,1,-10],[-8,1,5],
+    [12,1,5],[-12,1,-15],[15,1,-20],
+    [0,1,15],[20,1,0],[-20,1,10],
+    [8,3,-5],[-9,4,-10],[13,5,-18],
+    [-14,3,10],[5,4,15]
+  ];
+
+  coins = [];
+
+  positions.forEach(pos => {
+    const coin = new THREE.Mesh(
+      new THREE.TorusGeometry(0.55,0.16,8,20),
+      new THREE.MeshStandardMaterial({
+        color:0xffd22e,
+        metalness:0.7,
+        roughness:0.25
+      })
+    );
+
+    coin.position.set(...pos);
+    coin.castShadow = true;
+    scene.add(coin);
+    coins.push(coin);
+  });
+
+  coinTotal = 0;
+  coinCount.textContent = "0";
+  velocityY = 0;
+  grounded = true;
+}
+
+function startGame() {
+  if(!scene) createWorld();
+
+  startScreen.style.display = "none";
+  started = true;
+  animate();
+}
+
+function updatePlayer() {
+  if(!started) return;
+
+  const speed = 0.13;
+
+  if(keys["w"] || keys["arrowup"]) player.position.z -= speed;
+  if(keys["s"] || keys["arrowdown"]) player.position.z += speed;
+  if(keys["a"] || keys["arrowleft"]) player.position.x -= speed;
+  if(keys["d"] || keys["arrowright"]) player.position.x += speed;
+
+  if((keys[" "] || keys["space"]) && grounded) {
+    velocityY = 0.22;
+    grounded = false;
+  }
+
+  velocityY -= 0.009;
+  player.position.y += velocityY;
+
+  if(player.position.y <= 0) {
+    player.position.y = 0;
+    velocityY = 0;
+    grounded = true;
+  }
+
+  player.position.x = THREE.MathUtils.clamp(
+    player.position.x,-45,45
+  );
+
+  player.position.z = THREE.MathUtils.clamp(
+    player.position.z,-45,45
+  );
+
+  // Camera follows player
+  const target = new THREE.Vector3(
+    player.position.x,
+    player.position.y+3,
+    player.position.z+7
+  );
+
+  camera.position.lerp(target,0.08);
+  camera.lookAt(
+    player.position.x,
+    player.position.y+1.5,
+    player.position.z
+  );
+
+  // Coin collection
+  coins.forEach(coin => {
+    if(!coin.visible) return;
+
+    coin.rotation.y += 0.04;
+
+    const distance = player.position.distanceTo(coin.position);
+
+    if(distance < 1.5) {
+      coin.visible = false;
+      coinTotal++;
+      coinCount.textContent = coinTotal;
+
+      if(coinTotal === 15) {
+        document.getElementById("winMessage").style.display = "block";
+      }
+    }
+  });
+}
+
+function animate() {
+  if(!started) return;
+
+  requestAnimationFrame(animate);
+  updatePlayer();
+  renderer.render(scene,camera);
+}
+
+window.addEventListener("keydown",e => {
+  keys[e.key.toLowerCase()] = true;
+
+  if(e.code === "Space") e.preventDefault();
+});
+
+window.addEventListener("keyup",e => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+window.addEventListener("resize",() => {
+  if(!camera || !renderer) return;
+
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+window.startGame = startGame;
+window.createWorld = createWorld;
+window.setGameStarted = value => started = value;
+
+</script>
+
+<script>
+function launchGame() {
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("startScreen").style.display = "flex";
+  document.getElementById("winMessage").style.display = "none";
+  window.setGameStarted(false);
+  window.createWorld();
+}
+
+function exitGame() {
+  window.setGameStarted(false);
+  document.getElementById("gameScreen").style.display = "none";
+}
+
+function showHome() {
+  document.getElementById("homePage").scrollTop = 0;
+}
+
+function showGames() {
+  document.getElementById("homePage").scrollTo({
+    top: 350,
+    behavior: "smooth"
+  });
+}
+
+function comingSoon() {
+  alert("This RICKBLOX feature is coming soon!");
+}
+</script>
+
+</body>
+</html>
