@@ -558,3 +558,92 @@ refresh();
 </body>
 </html>
 
+create table public.one_letter_claims (
+  username text primary key
+    check (username ~ '^[A-Z]$'),
+  user_id uuid unique not null
+    references auth.users(id) on delete cascade,
+  claimed_at timestamptz default now()
+);
+
+alter table public.one_letter_claims enable row level security;
+
+create policy "Anyone can view claimed letters"
+on public.one_letter_claims
+for select
+using (true);
+
+create or replace function public.claim_one_letter(p_letter text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_user_id uuid := auth.uid();
+  chosen_letter text := upper(trim(p_letter));
+  existing_count integer;
+begin
+  if current_user_id is null then
+    return jsonb_build_object(
+      'success', false,
+      'message', 'You must sign in first.'
+    );
+  end if;
+
+  if chosen_letter !~ '^[A-Z]$' then
+    return jsonb_build_object(
+      'success', false,
+      'message', 'Choose exactly one letter from A to Z.'
+    );
+  end if;
+
+  -- Serialize claims so two users cannot exceed the five-user limit.
+  perform pg_advisory_xact_lock(817263);
+
+  if exists (
+    select 1 from public.one_letter_claims
+    where user_id = current_user_id
+  ) then
+    return jsonb_build_object(
+      'success', false,
+      'message', 'You have already claimed a username.'
+    );
+  end if;
+
+  if exists (
+    select 1 from public.one_letter_claims
+    where username = chosen_letter
+  ) then
+    return jsonb_build_object(
+      'success', false,
+      'message', 'That letter has already been claimed.'
+    );
+  end if;
+
+  select count(*) into existing_count
+  from public.one_letter_claims;
+
+  if existing_count >= 5 then
+    return jsonb_build_object(
+      'success', false,
+      'message', 'All five one-letter usernames have been claimed.'
+    );
+  end if;
+
+  insert into public.one_letter_claims (username, user_id)
+  values (chosen_letter, current_user_id);
+
+  return jsonb_build_object(
+    'success', true,
+    'username', chosen_letter,
+    'message', 'Your RICKBLOX username has been claimed!'
+  );
+end;
+$$;
+
+revoke all on function public.claim_one_letter(text) from public;
+grant execute on function public.claim_one_letter(text) to authenticated;
+
+grant select on public.one_letter_claims to anon, authenticated;
+
