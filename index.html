@@ -4,646 +4,681 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RICKBLOX - Classic</title>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-  }
-}
-</script>
+<title>RICKBLOX</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#e9e9e9;color:#333;font-family:Arial,sans-serif}
-button{cursor:pointer;font-weight:bold}
-.topbar{height:55px;background:#e8e8e8;border-bottom:1px solid #bbb;display:flex;align-items:center;gap:25px;padding:0 20px;position:sticky;top:0;z-index:10}
-.logo{font-size:26px;font-weight:900;color:#333;letter-spacing:-1px}
-.logo span{color:#00a2ff}
-.topnav{display:flex;gap:22px}
-.topnav a{color:#444;text-decoration:none;font-size:14px;cursor:pointer}
-.topnav a:hover{color:#0084d6}
-.account{margin-left:auto}
-.blue{background:#0084d6;color:white;border:1px solid #0069ad;border-radius:4px;padding:9px 15px}
-.grey{background:#eee;border:1px solid #aaa;color:#333;border-radius:4px;padding:9px 14px}
-.layout{display:flex;min-height:calc(100vh - 55px)}
-.sidebar{width:190px;flex-shrink:0;background:#f5f5f5;border-right:1px solid #ccc;padding:20px 12px}
-.sidebar h4{font-size:11px;color:#888;margin:18px 8px 9px}
-.nav{padding:11px 10px;margin:3px 0;border-radius:3px;font-size:14px;cursor:pointer}
-.nav:hover,.nav.active{background:#dcebf6;color:#0078bd}
-main{flex:1;min-width:0;padding:23px;max-width:1250px}
-.page{display:none}.page.active{display:block}
-h1{font-size:25px;font-weight:600;margin:5px 0 18px}
-h2{font-size:19px;font-weight:600;margin:23px 0 13px}
-.welcome{background:#fff;border:1px solid #ccc;padding:22px;border-radius:4px;margin-bottom:22px}
-.welcome h1{margin:0 0 9px}
-.welcome p{font-size:14px;color:#666}
-.notice{background:#fff9e7;border:1px solid #e2d39c;padding:12px;font-size:13px;margin:15px 0}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}
-.game{background:#fff;border:1px solid #ccc;border-radius:3px;overflow:hidden;cursor:pointer}
-.game:hover{border-color:#0084d6;box-shadow:0 2px 6px #bbb}
-.thumb{height:115px;display:grid;place-items:center;font-size:55px;background:#8cc4e9}
-.game:nth-child(2) .thumb{background:#82b96c}
-.game:nth-child(3) .thumb{background:#d6b06c}
-.game:nth-child(4) .thumb{background:#aa91c8}
-.gameinfo{padding:11px}
-.gameinfo b{font-size:14px}
-.gameinfo p{font-size:12px;color:#777;margin:7px 0 0}
-.panel{background:white;border:1px solid #ccc;padding:20px;border-radius:3px;margin-bottom:16px}
-.panel p{font-size:14px;line-height:1.6;color:#666}
-.row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.avatar{width:85px;height:85px;background:#1688ff;display:grid;place-items:center;border:1px solid #aaa;font-size:48px}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-top:18px}
-.stat{background:#f3f3f3;border:1px solid #ddd;padding:14px}
-.stat strong{display:block;font-size:21px}
-.stat small{color:#777}
-input,select{padding:11px;border:1px solid #aaa;border-radius:3px;width:100%;margin:7px 0 14px}
-label{font-size:13px;font-weight:bold}
-.colorlist{display:flex;gap:10px;margin:12px 0}
-.swatch{width:35px;height:35px;border:2px solid #aaa;border-radius:3px}
-#gameScreen{display:none;position:fixed;inset:0;background:#83c7ef;z-index:30}
-#gameCanvas{position:absolute;inset:0}
-.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
-.hud>*{pointer-events:auto}
-.hudbox{background:#fff;padding:12px;border:1px solid #aaa;border-radius:3px;font-weight:bold}
-#gameIntro{position:absolute;inset:0;background:#0009;display:grid;place-items:center}
-.introbox{background:white;padding:30px;text-align:center;width:min(90%,400px);border:1px solid #aaa}
-.introbox h2{margin-top:0}
-.introbox p{font-size:13px;color:#666;line-height:1.6}
-.controls{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;padding:10px;font-size:12px;white-space:nowrap}
-#auth{position:fixed;inset:0;background:#0008;z-index:50;display:none;place-items:center;padding:15px}
-.authbox{width:min(100%,370px);background:white;padding:25px;border:1px solid #aaa}
-.authbox h2{margin-top:0}
-#authError{color:#b22;font-size:13px}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
-@media(max-width:650px){
- .topnav{display:none}.topbar{padding:0 10px}
- .sidebar{width:62px;padding:10px 4px}
- .sidebar h4{display:none}
- .nav{font-size:0;text-align:center;padding:14px 2px}
- main{padding:12px}
- .games{grid-template-columns:repeat(2,minmax(0,1fr))}
- .thumb{height:90px}
+body{margin:0;background:#e5e5e5;color:#333;font:14px Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:3px;padding:10px 15px;background:#168bd0;color:white}
+button:hover{filter:brightness(.92)}
+.top{height:48px;background:#8051df;color:white;display:flex;align-items:center;gap:22px;padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+.top a{color:white;text-decoration:none;cursor:pointer}
+.top input{width:min(260px,25vw);padding:8px;border:0;border-radius:3px}
+.top-right{margin-left:auto;white-space:nowrap}
+.sidebar{position:fixed;top:48px;bottom:0;left:0;width:175px;background:#f3f3f3;border-right:1px solid #ccc;padding:12px 10px;overflow:auto}
+.side-user{padding:5px 0 12px;border-bottom:2px solid #ccc;margin-bottom:7px}
+.side-link{display:block;padding:9px 4px;color:#333;text-decoration:none;cursor:pointer}
+.side-link:hover{background:#ddd}
+.side-link span{display:inline-block;width:25px;font-size:17px}
+.upgrade{width:100%;margin-top:10px;background:#8051df}
+.main{margin-left:175px}
+.announcement{background:#eaf4fb;text-align:center;padding:12px;color:#24516d;font-weight:bold}
+.wrap{max-width:1150px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:white;border:1px solid #ccc;padding:16px;margin-bottom:15px;box-shadow:0 1px 3px #ccc}
+h1{font-size:24px;font-weight:normal;margin:5px 0 16px}
+h2{font-size:18px;font-weight:normal}
+.muted{color:#888}
+.btn-purple{background:#8051df}
+.btn-green{background:#09a85a}
+.btn-grey{background:#666}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.game-card,.item-card{background:white;border:1px solid #ccc;padding:8px;box-shadow:0 1px 3px #ccc;cursor:pointer}
+.game-card:hover,.item-card:hover{border-color:#168bd0}
+.thumb{height:115px;display:grid;place-items:center;background:linear-gradient(135deg,#267bb8,#83c7dd);font-size:42px;color:white}
+.game-card b{display:block;margin:8px 0 4px}
+.game-card small{color:#888}
+.home-head{display:flex;align-items:center;gap:18px;margin:10px 0 22px}
+.avatar-preview{width:115px;height:115px;perspective:500px;display:grid;place-items:center;background:#ddd;border:4px solid white;border-radius:50%;box-shadow:0 2px 5px #aaa;cursor:grab;touch-action:pan-y}
+.avatar-figure{width:65px;height:90px;position:relative;transform-style:preserve-3d;transition:transform .08s}
+.avatar-head{position:absolute;top:0;left:17px;width:32px;height:32px;background:#edc18e;border-radius:2px}
+.avatar-face{position:absolute;top:11px;left:21px;font-size:17px;z-index:2}
+.avatar-torso{position:absolute;top:34px;left:10px;width:46px;height:31px;background:#2675bd}
+.avatar-arm{position:absolute;top:35px;width:10px;height:32px;background:#edc18e}
+.avatar-arm.left{left:0}.avatar-arm.right{right:0}
+.avatar-leg{position:absolute;top:65px;width:19px;height:25px;background:#30343b}
+.avatar-leg.left{left:11px}.avatar-leg.right{left:36px}
+.friends{background:white;border:1px solid #ccc;padding:18px;color:#999}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:17px 0 8px}
+.coins{color:#d49a00;font-weight:bold}
+.avatar-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.avatar-stage{background:linear-gradient(#d8e8f3,#b7c9d7);min-height:340px;display:grid;place-items:center}
+.avatar-stage .avatar-preview{width:220px;height:220px;background:transparent;border:0;box-shadow:none}
+.avatar-stage .avatar-figure{transform:scale(1.8);transform-origin:center}
+.control label{display:block;margin:12px 0 5px}
+.control input,.control select{width:100%;padding:9px;border:1px solid #bbb;background:white}
+.shop-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.shop-toolbar input,.shop-toolbar select{padding:9px;border:1px solid #bbb}
+.item-icon{height:90px;background:#eee;display:grid;place-items:center;font-size:40px}
+.item-card button{width:100%;margin-top:8px}
+#gameScreen{display:none}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+canvas{width:100%;max-width:800px;display:block;background:#9ed8f2;border:2px solid #555;touch-action:none}
+.game-area{display:flex;justify-content:center}
+.game-help{margin-top:10px;color:#666}
+#gameMessage{font-weight:bold;color:#148b4e;margin:8px 0}
+.inventory-item{padding:10px;background:#f2f2f2;border:1px solid #ddd;margin:5px;display:inline-block}
+.feed-post{padding:12px;border-top:1px solid #ddd}
+.auth{max-width:420px;margin:45px auto;background:white;padding:25px;border:1px solid #ccc}
+.auth input{width:100%;padding:12px;margin:7px 0;border:1px solid #bbb}
+@media(max-width:700px){
+ .sidebar{width:55px;padding:8px 4px}
+ .side-user{font-size:0}
+ .side-link{font-size:0;text-align:center}
+ .side-link span{font-size:20px;width:auto}
+ .main{margin-left:55px}
+ .top{gap:10px}.top a{display:none}.top input{width:100px}
+ .avatar-layout{grid-template-columns:1fr}
+ .wrap{padding:10px}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
- <div class="logo">RICK<span>BLOX</span></div>
- <nav class="topnav">
-  <a onclick="go('home')">Home</a>
-  <a onclick="go('games')">Games</a>
-  <a onclick="go('catalog')">Catalog</a>
-  <a onclick="go('create')">Create</a>
- </nav>
- <div class="account">
-  <button class="blue" id="accountBtn" onclick="openAuth()">Sign Up</button>
- </div>
+<header class="top">
+ <div class="logo">RICKBLOX</div>
+ <a onclick="showPage('games')">Games</a>
+ <a onclick="showPage('catalog')">Catalog</a>
+ <a onclick="showPage('avatar')">Avatar</a>
+ <a onclick="showPage('inventory')">Inventory</a>
+ <input id="globalSearch" placeholder="Search RICKBLOX..." onkeydown="if(event.key==='Enter')searchGames()">
+ <div class="top-right"><span id="topName">@Guest</span> &nbsp; <span class="coins" id="topCoins">0 R$</span></div>
 </header>
 
-<div class="layout">
 <aside class="sidebar">
- <h4>MAIN</h4>
- <div class="nav active" onclick="go('home')">🏠 Home</div>
- <div class="nav" onclick="go('games')">🎮 Games</div>
- <div class="nav" onclick="go('profile')">👤 Profile</div>
- <h4>AVATAR</h4>
- <div class="nav" onclick="go('avatar')">🙂 Character</div>
- <div class="nav" onclick="go('catalog')">👕 Catalog</div>
- <h4>CREATE</h4>
- <div class="nav" onclick="go('create')">🛠️ Create</div>
- <h4>OTHER</h4>
- <div class="nav" onclick="go('settings')">⚙️ Settings</div>
+ <div class="side-user" id="sideName">Guest</div>
+ <a class="side-link" onclick="showPage('home')"><span>⌂</span>Home</a>
+ <a class="side-link" onclick="showPage('profile')"><span>♙</span>Profile</a>
+ <a class="side-link" onclick="showPage('messages')"><span>▤</span>Messages</a>
+ <a class="side-link" onclick="showPage('friends')"><span>♧</span>Friends</a>
+ <a class="side-link" onclick="showPage('avatar')"><span>♟</span>Avatar</a>
+ <a class="side-link" onclick="showPage('inventory')"><span>▣</span>Inventory</a>
+ <a class="side-link" onclick="showPage('catalog')"><span>◇</span>Catalog</a>
+ <a class="side-link" onclick="showPage('games')"><span>🎮</span>Games</a>
+ <a class="side-link" onclick="showPage('settings')"><span>⚙</span>Settings</a>
+ <button class="upgrade" onclick="showPage('catalog')">Shop Items</button>
+ <button class="btn-grey" style="width:100%;margin-top:8px" onclick="logout()">Sign Out</button>
 </aside>
 
-<main>
-<section class="page active" id="home">
- <div class="welcome">
-  <h1>Welcome to RICKBLOX!</h1>
-  <p>Your classic block gaming universe.</p>
-  <p id="welcomeUser" style="margin-top:12px">Welcome, Guest!</p>
- </div>
- <div class="notice">Welcome to RICKBLOX Classic Edition. Explore, play and collect RICK Coins.</div>
- <h2>Featured Games</h2>
- <div class="games" id="homeGames"></div>
- <h2>Recently played</h2>
- <div class="panel" id="recent">You haven't played any games yet.</div>
-</section>
+<main class="main">
+ <div class="announcement">WELCOME TO RICKBLOX — PLAY, CREATE AND EXPLORE</div>
+ <div class="wrap">
 
-<section class="page" id="games">
- <h1>Games</h1>
- <p style="color:#777;font-size:13px">Discover experiences from RICKBLOX.</p><br>
- <div class="games" id="allGames"></div>
-</section>
-
-<section class="page" id="profile">
- <h1>My Profile</h1>
- <div class="panel">
-  <div class="row">
-   <div class="avatar" id="profileAvatar">🙂</div>
-   <div>
-    <h2 id="profileName">Guest</h2>
-    <p id="profileTag">@guest</p>
-    <p id="profileDescription">Welcome to my RICKBLOX profile!</p>
+  <section class="page active" id="home">
+   <div class="home-head">
+    <div class="avatar-preview" id="homeAvatar"></div>
+    <div><h1 id="hello">Hello, Guest!</h1><div class="muted">Welcome to your RICKBLOX home</div><p class="coins" id="homeBalance">0 RICK Coins</p></div>
    </div>
-  </div>
-  <div class="statgrid">
-   <div class="stat"><strong id="profileCoins">0</strong><small>RICK Coins</small></div>
-   <div class="stat"><strong id="profileVisits">0</strong><small>Game sessions</small></div>
-   <div class="stat"><strong id="profileCollected">0</strong><small>Coins collected</small></div>
-  </div>
- </div>
- <button class="blue" onclick="openAuth()">Sign in / Register</button>
- <button class="grey" id="logoutBtn" onclick="logout()" style="display:none">Log Out</button>
-</section>
-
-<section class="page" id="avatar">
- <h1>Character</h1>
- <div class="panel">
-  <div class="row">
-   <div class="avatar" id="avatarPreview">🙂</div>
-   <div><b>Classic Character</b><p>Customize your blocky character.</p></div>
-  </div>
-  <br>
-  <label>Character color</label>
-  <div class="colorlist">
-   <button class="swatch" style="background:#1688ff" onclick="setColor('#1688ff')"></button>
-   <button class="swatch" style="background:#e74c3c" onclick="setColor('#e74c3c')"></button>
-   <button class="swatch" style="background:#22a66b" onclick="setColor('#22a66b')"></button>
-   <button class="swatch" style="background:#f0c330" onclick="setColor('#f0c330')"></button>
-   <button class="swatch" style="background:#292929" onclick="setColor('#292929')"></button>
-   <button class="swatch" style="background:#a45ce0" onclick="setColor('#a45ce0')"></button>
-  </div>
-  <label>Face</label>
-  <select id="face" onchange="setFace(this.value)">
-   <option>🙂</option><option>😎</option><option>😐</option><option>😄</option><option>🤖</option>
-  </select>
-  <button class="blue" onclick="saveAvatar()">Save Character</button>
-  <p id="avatarStatus"></p>
- </div>
-</section>
-
-<section class="page" id="catalog">
- <h1>Catalog</h1>
- <div class="panel">
-  <h2>Classic Items</h2>
-  <p>Customize your character with classic items.</p>
-  <br>
-  <div class="games">
-   <div class="game" onclick="buyItem('Classic Smile',20)">
-    <div class="thumb">🙂</div><div class="gameinfo"><b>Classic Smile</b><p>20 RICK Coins</p></div>
+   <div class="section-title"><h2>Friends (0)</h2><button onclick="showPage('friends')">See All</button></div>
+   <div class="friends">No friends yet</div>
+   <div class="section-title"><h2>Continue Playing</h2><button onclick="showPage('games')">See All</button></div>
+   <div class="grid" id="homeGames"></div>
+   <div class="section-title"><h2>My Feed</h2></div>
+   <div class="panel">
+    <input id="postText" placeholder="What are you up to?" style="padding:10px;width:75%">
+    <button class="btn-green" onclick="makePost()">Share</button>
+    <div id="feed"></div>
    </div>
-   <div class="game" onclick="buyItem('Cool Shades',35)">
-    <div class="thumb">🕶️</div><div class="gameinfo"><b>Cool Shades</b><p>35 RICK Coins</p></div>
-   </div>
-   <div class="game" onclick="buyItem('Golden Crown',100)">
-    <div class="thumb">👑</div><div class="gameinfo"><b>Golden Crown</b><p>100 RICK Coins</p></div>
-   </div>
-  </div>
-  <p id="catalogStatus" style="margin-top:15px"></p>
- </div>
-</section>
+  </section>
 
-<section class="page" id="create">
- <h1>Create</h1>
- <div class="panel">
-  <h2>RICKBLOX Studio</h2>
-  <p>The classic creator portal. The game editor and public publishing tools are planned for a future server-backed release.</p>
-  <br><button class="blue" onclick="alert('Studio editor is not available in this edition.')">Open Studio</button>
- </div>
-</section>
+  <section class="page" id="games">
+   <h1>Games</h1>
+   <p class="muted">Choose a game and earn RICK Coins by playing.</p>
+   <div class="grid" id="allGames"></div>
+  </section>
 
-<section class="page" id="settings">
- <h1>Settings</h1>
- <div class="panel">
-  <h2>Game preferences</h2>
-  <label>Sound</label>
-  <select id="soundSetting">
-   <option>On</option><option>Off</option>
-  </select>
-  <br><br>
-  <label>Display</label>
-  <select id="displaySetting">
-   <option>Classic</option><option>Compact</option>
-  </select>
-  <br><br><button class="blue" onclick="saveSettings()">Save Settings</button>
-  <p id="settingsStatus"></p>
+  <section class="page" id="avatar">
+   <h1>Avatar Editor</h1>
+   <div class="panel avatar-layout">
+    <div class="avatar-stage"><div class="avatar-preview" id="bigAvatar"></div></div>
+    <div class="control">
+     <h2>Customize your character</h2>
+     <label>Head and arms</label><input type="color" id="skinColor" value="#edc18e">
+     <label>Shirt</label><input type="color" id="shirtColor" value="#2675bd">
+     <label>Pants</label><input type="color" id="pantsColor" value="#30343b">
+     <label>Face</label>
+     <select id="faceSelect"><option value="🙂">Classic Smile</option><option value="😎">Cool</option><option value="😐">Neutral</option><option value="😀">Happy</option><option value="😴">Sleepy</option></select>
+     <p class="muted">Drag your avatar to rotate it.</p>
+     <button onclick="saveAvatar()">Save Avatar</button>
+     <button class="btn-grey" onclick="resetAvatar()">Reset</button>
+    </div>
+   </div>
+  </section>
+
+  <section class="page" id="catalog">
+   <h1>RICKBLOX Catalog</h1>
+   <div class="panel">
+    <div class="shop-toolbar">
+     <input id="shopSearch" placeholder="Search 300 items..." oninput="renderShop()">
+     <select id="shopCategory" onchange="renderShop()"><option value="All">All categories</option></select>
+    </div>
+    <p id="shopCount" class="muted">300 items</p>
+    <div class="grid" id="shopGrid"></div>
+   </div>
+  </section>
+
+  <section class="page" id="inventory">
+   <h1>Inventory</h1>
+   <div class="panel"><p>Your purchased items appear here.</p><div id="inventoryList"></div></div>
+  </section>
+
+  <section class="page" id="profile">
+   <h1>My Profile</h1>
+   <div class="panel"><div id="profileInfo"></div></div>
+  </section>
+
+  <section class="page" id="friends"><h1>Friends</h1><div class="panel">You don't have any friends yet.</div></section>
+  <section class="page" id="messages"><h1>Messages</h1><div class="panel">No messages yet.</div></section>
+
+  <section class="page" id="settings">
+   <h1>Settings</h1>
+   <div class="panel"><p>Signed in as <b id="settingsName"></b></p><button class="btn-grey" onclick="logout()">Sign Out</button></div>
+  </section>
+
+  <section class="page" id="gameScreen">
+   <div class="gamebar">
+    <div><h1 id="gameTitle">Game</h1><div id="gameStats">Coins collected: 0</div></div>
+    <button class="btn-grey" onclick="exitGame()">Exit Game</button>
+   </div>
+   <div id="gameMessage"></div>
+   <div class="game-area"><canvas id="gameCanvas" width="800" height="450"></canvas></div>
+   <div class="game-help" id="gameHelp">Move: A/D or arrow keys. Jump: Space, W or Up Arrow.</div>
+   <button onclick="restartGame()" style="margin-top:12px">Restart Game</button>
+  </section>
+
  </div>
-</section>
-<footer>RICKBLOX Classic Edition · Independent fan-inspired platform · 2026</footer>
 </main>
+
+<div class="auth" id="authBox" style="display:none">
+ <h1>Welcome to RICKBLOX</h1>
+ <p>Create a local profile or sign in on this browser.</p>
+ <input id="authUser" maxlength="18" placeholder="Username">
+ <input id="authPass" type="password" placeholder="Password">
+ <button onclick="register()">Create Account</button>
+ <button class="btn-grey" onclick="login()">Sign In</button>
+ <p id="authMessage" class="muted"></p>
 </div>
 
-<div id="auth">
- <div class="authbox">
-  <h2 id="authTitle">Create an account</h2>
-  <p style="font-size:13px;color:#777">Join the RICKBLOX community.</p><br>
-  <label>Username</label>
-  <input id="username" maxlength="20" placeholder="Choose a username">
-  <p id="authError"></p>
-  <button class="blue" style="width:100%" onclick="register()">Continue</button>
-  <br><br><button class="grey" onclick="closeAuth()">Cancel</button>
-  <p style="font-size:11px;color:#888;margin-top:15px">Demo accounts are stored only in this browser. This is not secure online authentication.</p>
- </div>
-</div>
+<script>
+/* RICKBLOX 0.3 - SINGLE FILE GAME PLATFORM */
 
-<div id="gameScreen">
- <div id="gameCanvas"></div>
- <div class="hud">
-  <button class="grey" onclick="exitGame()">← Back</button>
-  <div class="hudbox">🪙 RICK Coins: <span id="gameCoins">0</span></div>
- </div>
- <div class="controls">WASD / Arrows: Move · SPACE: Jump</div>
- <div id="gameIntro">
-  <div class="introbox">
-   <h2 id="gameTitle">Classic Obby</h2>
-   <p>Welcome to a classic RICKBLOX obstacle course! Jump between platforms and collect the golden coins.</p><br>
-   <button class="blue" onclick="startGame()">PLAY</button>
-  </div>
- </div>
-</div>
+const SAVE_KEY="rickblox_v03_save";
+const USERS_KEY="rickblox_v03_users";
 
-<script type="module">
-import * as THREE from "three";
+let users=JSON.parse(localStorage.getItem(USERS_KEY)||"{}");
+let currentUser=localStorage.getItem("rickblox_v03_current")||"";
+let data=null;
 
-const KEY="rickblox_classic_v1";
-let data=JSON.parse(localStorage.getItem(KEY)||"null")||{
- user:"",color:"#1688ff",face:"🙂",coins:0,visits:0,collected:0,items:[]
-};
-let scene,camera,renderer,player,coins=[],running=false;
-let keys={},vy=0,grounded=true;
-let collectedThisGame=0;
-
+function newData(){
+ return {
+  coins:100,
+  wins:0,
+  items:[],
+  equipped:[],
+  avatar:{skin:"#edc18e",shirt:"#2675bd",pants:"#30343b",face:"🙂"},
+  posts:[]
+ };
+}
 function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
- refresh();
+ if(!currentUser||!data)return;
+ localStorage.setItem(SAVE_KEY+"_"+currentUser,JSON.stringify(data));
+ updateUI();
 }
-function refresh(){
- document.getElementById("accountBtn").textContent=data.user?data.user:"Sign Up";
- document.getElementById("welcomeUser").textContent=data.user?"Welcome back, "+data.user+"!":"Welcome, Guest!";
- document.getElementById("profileName").textContent=data.user||"Guest";
- document.getElementById("profileTag").textContent="@"+(data.user||"guest").toLowerCase();
- document.getElementById("profileCoins").textContent=data.coins;
- document.getElementById("profileVisits").textContent=data.visits;
- document.getElementById("profileCollected").textContent=data.collected;
- document.getElementById("profileAvatar").style.background=data.color;
- document.getElementById("profileAvatar").textContent=data.face;
- document.getElementById("avatarPreview").style.background=data.color;
- document.getElementById("avatarPreview").textContent=data.face;
- document.getElementById("logoutBtn").style.display=data.user?"inline-block":"none";
- document.getElementById("face").value=data.face;
+function loadUser(name){
+ currentUser=name;
+ data=JSON.parse(localStorage.getItem(SAVE_KEY+"_"+name)||"null")||newData();
+ localStorage.setItem("rickblox_v03_current",name);
+ document.getElementById("authBox").style.display="none";
+ document.querySelector(".top").style.display="flex";
+ document.querySelector(".sidebar").style.display="block";
+ document.querySelector(".main").style.display="block";
+ updateUI();
+ showPage("home");
 }
-function go(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
- const map={home:0,games:1,profile:2,avatar:3,catalog:4,create:5,settings:6};
- document.querySelectorAll(".nav")[map[id]].classList.add("active");
-}
-function openAuth(){
- if(data.user){go("profile");return}
- document.getElementById("auth").style.display="grid";
-}
-function closeAuth(){document.getElementById("auth").style.display="none"}
 function register(){
- const name=document.getElementById("username").value.trim();
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)){
-  document.getElementById("authError").textContent="Use 3-20 letters, numbers or underscores.";
-  return;
+ const name=document.getElementById("authUser").value.trim();
+ const pass=document.getElementById("authPass").value;
+ if(!/^[a-zA-Z0-9_]{3,18}$/.test(name)){
+  return authMessage("Username must be 3–18 letters, numbers or underscores.");
  }
- data.user=name;
- save();
- closeAuth();
- go("profile");
+ if(pass.length<4)return authMessage("Password must be at least 4 characters.");
+ if(users[name.toLowerCase()])return authMessage("That username is already registered.");
+ users[name.toLowerCase()]={name,password:pass};
+ localStorage.setItem(USERS_KEY,JSON.stringify(users));
+ loadUser(name);
 }
+function login(){
+ const name=document.getElementById("authUser").value.trim();
+ const pass=document.getElementById("authPass").value;
+ const user=users[name.toLowerCase()];
+ if(!user||user.password!==pass)return authMessage("Incorrect username or password.");
+ loadUser(user.name);
+}
+function authMessage(t){document.getElementById("authMessage").textContent=t}
 function logout(){
- data.user="";
- save();
- go("home");
+ currentUser="";
+ data=null;
+ localStorage.removeItem("rickblox_v03_current");
+ document.querySelector(".top").style.display="none";
+ document.querySelector(".sidebar").style.display="none";
+ document.querySelector(".main").style.display="none";
+ document.getElementById("authBox").style.display="block";
 }
-function setColor(c){
- data.color=c;
- document.getElementById("avatarPreview").style.background=c;
+if(currentUser)loadUser(currentUser);
+else{
+ document.querySelector(".top").style.display="none";
+ document.querySelector(".sidebar").style.display="none";
+ document.querySelector(".main").style.display="none";
+ document.getElementById("authBox").style.display="block";
 }
-function setFace(f){
- data.face=f;
- document.getElementById("avatarPreview").textContent=f;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ if(id==="inventory")renderInventory();
+ if(id==="profile")renderProfile();
+ if(id==="catalog")renderShop();
+ if(id==="games")renderGames();
+}
+function updateUI(){
+ if(!data)return;
+ document.getElementById("topName").textContent="@"+currentUser;
+ document.getElementById("sideName").textContent=currentUser;
+ document.getElementById("topCoins").textContent=data.coins+" R$";
+ document.getElementById("homeBalance").textContent=data.coins+" RICK Coins";
+ document.getElementById("hello").textContent="Hello, "+currentUser+"!";
+ document.getElementById("settingsName").textContent=currentUser;
+ renderAvatar("homeAvatar");
+ renderAvatar("bigAvatar");
+ renderFeed();
+ renderGames();
+}
+function makeAvatarHTML(){
+ return `<div class="avatar-figure">
+  <div class="avatar-head"></div><div class="avatar-face"></div>
+  <div class="avatar-torso"></div>
+  <div class="avatar-arm left"></div><div class="avatar-arm right"></div>
+  <div class="avatar-leg left"></div><div class="avatar-leg right"></div>
+ </div>`;
+}
+function renderAvatar(id){
+ const el=document.getElementById(id);
+ if(!el||!data)return;
+ el.innerHTML=makeAvatarHTML();
+ const a=data.avatar;
+ el.querySelector(".avatar-head").style.background=a.skin;
+ el.querySelector(".avatar-arm.left").style.background=a.skin;
+ el.querySelector(".avatar-arm.right").style.background=a.skin;
+ el.querySelector(".avatar-torso").style.background=a.shirt;
+ el.querySelectorAll(".avatar-leg").forEach(x=>x.style.background=a.pants);
+ el.querySelector(".avatar-face").textContent=a.face;
+ enableRotation(el);
+}
+function enableRotation(el){
+ let down=false,last=0,angle=0;
+ el.onpointerdown=e=>{down=true;last=e.clientX;el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{
+  if(!down)return;
+  angle+=(e.clientX-last)*.9;
+  last=e.clientX;
+  const figure=el.querySelector(".avatar-figure");
+  if(figure)figure.style.transform=`rotateY(${angle}deg)`;
+ };
+ el.onpointerup=()=>down=false;
+ el.onpointercancel=()=>down=false;
 }
 function saveAvatar(){
+ data.avatar={
+  skin:document.getElementById("skinColor").value,
+  shirt:document.getElementById("shirtColor").value,
+  pants:document.getElementById("pantsColor").value,
+  face:document.getElementById("faceSelect").value
+ };
  save();
- document.getElementById("avatarStatus").textContent="Character saved!";
+ alert("Avatar saved!");
 }
-function buyItem(name,cost){
- if(!data.user){alert("Create a profile first.");return}
- if(data.items.includes(name)){alert("You already own this item.");return}
- if(data.coins<cost){alert("You need more RICK Coins.");return}
- data.coins-=cost;
- data.items.push(name);
+function resetAvatar(){
+ data.avatar={skin:"#edc18e",shirt:"#2675bd",pants:"#30343b",face:"🙂"};
  save();
- document.getElementById("catalogStatus").textContent="Purchased "+name+"!";
+ document.getElementById("skinColor").value=data.avatar.skin;
+ document.getElementById("shirtColor").value=data.avatar.shirt;
+ document.getElementById("pantsColor").value=data.avatar.pants;
+ document.getElementById("faceSelect").value=data.avatar.face;
 }
-function saveSettings(){
- localStorage.setItem("rickblox_sound",document.getElementById("soundSetting").value);
- localStorage.setItem("rickblox_display",document.getElementById("displaySetting").value);
- document.getElementById("settingsStatus").textContent="Settings saved.";
+function renderProfile(){
+ document.getElementById("profileInfo").textContent=
+ currentUser+" · "+data.coins+" RICK Coins · "+data.wins+" game wins";
+}
+function makePost(){
+ const input=document.getElementById("postText");
+ const text=input.value.trim();
+ if(!text)return;
+ data.posts.unshift(text);
+ input.value="";
+ save();
+}
+function renderFeed(){
+ const el=document.getElementById("feed");
+ if(!el)return;
+ el.innerHTML="";
+ data.posts.forEach(post=>{
+  const p=document.createElement("div");
+  p.className="feed-post";
+  p.textContent=currentUser+": "+post;
+  el.appendChild(p);
+ });
 }
 
-const gameList=[
- ["Classic Obby","🏃","Jump across platforms and collect coins."],
- ["Blocky World","🌳","Explore a classic block landscape."],
- ["City Hangout","🏙️","Explore a blocky city."],
- ["Treasure Island","🏝️","Find hidden treasure."]
+/* GAME DIRECTORY */
+const games=[
+ {name:"Classic Obby",icon:"🏃",description:"Jump across platforms and reach the finish.",reward:"1 coin per coin + 25 finish bonus"},
+ {name:"Coin Rush",icon:"💰",description:"Collect 25 coins before time runs out.",reward:"3 coins per coin + 50 finish bonus"},
+ {name:"Sky Tower",icon:"🏙️",description:"Climb the sky platforms and reach the top.",reward:"5 coins per coin + 100 finish bonus"}
 ];
-function gameCards(){
- const html=gameList.map((g,i)=>`
- <div class="game" onclick="${i===0?"launchGame()":"comingSoon()"}">
- <div class="thumb">${g[1]}</div>
- <div class="gameinfo"><b>${g[0]}</b><p>${g[2]}</p></div>
- </div>`).join("");
+function gameCard(g,i){
+ return `<div class="game-card" onclick="startGame(${i})"><div class="thumb">${g.icon}</div><b>${g.name}</b><small>${g.description}</small><p class="muted">${g.reward}</p></div>`;
+}
+function renderGames(){
+ const html=games.map(gameCard).join("");
  document.getElementById("homeGames").innerHTML=html;
  document.getElementById("allGames").innerHTML=html;
 }
-function comingSoon(){alert("This experience is planned for a future update.")}
-function launchGame(){
+function searchGames(){
+ const q=document.getElementById("globalSearch").value.toLowerCase();
+ showPage("games");
+ document.querySelectorAll("#allGames .game-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(q)?"":"none";
+ });
+}
+
+/* 300 ITEM CATALOG */
+const categories=[
+ ["Hats","🎩"],["Faces","😀"],["Hair","💇"],["Shirts","👕"],
+ ["Pants","👖"],["Accessories","💎"],["Backpacks","🎒"],
+ ["Wings","🪽"],["Masks","🎭"],["Crowns","👑"]
+];
+const shopItems=[];
+categories.forEach(([category,icon],c)=>{
+ for(let n=1;n<=30;n++){
+  shopItems.push({
+   id:category+"-"+n,
+   name:category+" "+String(n).padStart(2,"0"),
+   category,icon,
+   price:10+c*5+n*2
+  });
+ }
+});
+const categorySelect=document.getElementById("shopCategory");
+categories.forEach(([name])=>{
+ const opt=document.createElement("option");
+ opt.value=name;opt.textContent=name;categorySelect.appendChild(opt);
+});
+function renderShop(){
+ if(!data)return;
+ const q=document.getElementById("shopSearch").value.toLowerCase();
+ const cat=categorySelect.value;
+ const list=shopItems.filter(item=>
+  item.name.toLowerCase().includes(q)&&
+  (cat==="All"||item.category===cat)
+ );
+ document.getElementById("shopCount").textContent=
+  list.length+" items shown · 300 items total";
+ const grid=document.getElementById("shopGrid");
+ grid.innerHTML="";
+ list.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="item-card";
+  const icon=document.createElement("div");
+  icon.className="item-icon";icon.textContent=item.icon;
+  const name=document.createElement("b");name.textContent=item.name;
+  const price=document.createElement("p");price.textContent=item.price+" RICK Coins";
+  const btn=document.createElement("button");
+  const owned=data.items.includes(item.id);
+  btn.textContent=owned?"Owned": "Buy";
+  btn.disabled=owned;
+  btn.onclick=()=>buyItem(item);
+  card.append(icon,name,price,btn);
+  grid.appendChild(card);
+ });
+}
+function buyItem(item){
+ if(data.items.includes(item.id))return;
+ if(data.coins<item.price){
+  alert("You don't have enough RICK Coins.");
+  return;
+ }
+ if(!confirm("Buy "+item.name+" for "+item.price+" RICK Coins?"))return;
+ data.coins-=item.price;
+ data.items.push(item.id);
+ save();
+ renderShop();
+ alert(item.name+" added to your inventory!");
+}
+function renderInventory(){
+ const el=document.getElementById("inventoryList");
+ el.innerHTML="";
+ if(!data.items.length){el.textContent="Your inventory is empty.";return}
+ data.items.forEach(id=>{
+  const item=shopItems.find(x=>x.id===id);
+  if(!item)return;
+  const box=document.createElement("div");
+  box.className="inventory-item";
+  box.textContent=item.icon+" "+item.name;
+  const btn=document.createElement("button");
+  btn.textContent=data.equipped.includes(id)?"Unequip":"Equip";
+  btn.onclick=()=>{
+   if(data.equipped.includes(id))data.equipped=data.equipped.filter(x=>x!==id);
+   else data.equipped.push(id);
+   save();renderInventory();
+  };
+  box.appendChild(btn);
+  el.appendChild(box);
+ });
+}
+
+/* PLAYABLE GAMES */
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+let mode=0,raf=0,keys={},player,coinsOnMap=[],platforms=[],camera=0;
+let collected=0,gameRunning=false,completed=false,coinRushTime=45,lastTime=0;
+
+const maps=[
+ {finish:1650,background:"#9ed8f2",reward:1,bonus:25},
+ {finish:0,background:"#9ed8f2",reward:3,bonus:50},
+ {finish:1150,background:"#a9c9e9",reward:5,bonus:100}
+];
+function startGame(index){
+ mode=index;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("gameScreen").classList.add("active");
  document.getElementById("gameScreen").style.display="block";
- document.getElementById("gameIntro").style.display="grid";
- document.getElementById("gameTitle").textContent="Classic Obby";
- buildWorld();
+ document.getElementById("gameTitle").textContent=games[index].name;
+ document.getElementById("gameMessage").textContent="";
+ resetGame();
+}
+function resetGame(){
+ cancelAnimationFrame(raf);
+ collected=0;completed=false;gameRunning=true;camera=0;
+ coinRushTime=45;
+ document.getElementById("gameMessage").textContent="";
+ if(mode===1){
+  player={x:400,y:225,w:28,h:28,vx:0,vy:0};
+  coinsOnMap=[];
+  for(let i=0;i<25;i++){
+   coinsOnMap.push({x:70+(i%5)*155,y:70+Math.floor(i/5)*75,got:false});
+  }
+  platforms=[];
+  document.getElementById("gameHelp").textContent="Coin Rush: use WASD or arrow keys to collect all 25 coins before time runs out.";
+ }else{
+  player={x:35,y:350,w:30,h:42,vx:0,vy:0,onGround:false};
+  platforms=mode===0?[
+   [0,405,250,45],[300,365,130,25],[485,320,130,25],
+   [675,280,130,25],[865,335,140,25],[1065,285,130,25],
+   [1260,235,150,25],[1490,405,220,45]
+  ]:[
+   [0,405,180,45],[220,365,120,25],[390,320,120,25],
+   [560,275,120,25],[730,230,120,25],[900,185,120,25],
+   [1070,140,120,25],[1230,405,220,45]
+  ];
+  const coinX=mode===0?[120,350,535,725,920,1115,1320]:[90,260,430,600,770,940,1110];
+  coinsOnMap=coinX.map((x,i)=>({x,y:mode===0?[360,325,280,240,295,245,195][i]:[360,325,280,235,190,145,100][i],got:false}));
+  document.getElementById("gameHelp").textContent="Move: A/D or arrow keys. Jump: Space, W or Up Arrow. Reach the end!";
+ }
+ document.getElementById("gameStats").textContent="Coins collected: 0";
+ lastTime=performance.now();
+ raf=requestAnimationFrame(gameLoop);
+}
+function gameLoop(time){
+ if(!gameRunning)return;
+ const dt=Math.min((time-lastTime)/16.67,2);
+ lastTime=time;
+ updateGame(dt);
+ drawGame();
+ raf=requestAnimationFrame(gameLoop);
+}
+function updateGame(dt){
+ if(mode===1){
+  const speed=4;
+  if(keys.ArrowLeft||keys.a)player.x-=speed*dt;
+  if(keys.ArrowRight||keys.d)player.x+=speed*dt;
+  if(keys.ArrowUp||keys.w)player.y-=speed*dt;
+  if(keys.ArrowDown||keys.s)player.y+=speed*dt;
+  player.x=Math.max(15,Math.min(785-player.w,player.x));
+  player.y=Math.max(15,Math.min(435-player.h,player.y));
+  coinRushTime-=dt/60;
+  if(coinRushTime<=0&&collected<25){
+   endGame("Time's up! You collected "+collected+" coins.");
+  }
+ }else{
+  const speed=4.2;
+  player.vx=0;
+  if(keys.ArrowLeft||keys.a)player.vx=-speed;
+  if(keys.ArrowRight||keys.d)player.vx=speed;
+  if((keys.Space||keys.ArrowUp||keys.w)&&player.onGround){
+   player.vy=-11.5;player.onGround=false;
+  }
+  player.x+=player.vx*dt;
+  player.vy+=.55*dt;
+  player.y+=player.vy*dt;
+  player.onGround=false;
+  platforms.forEach(p=>{
+   const [x,y,w,h]=p;
+   if(player.x+player.w>x&&player.x<x+w&&
+      player.y+player.h>=y&&player.y+player.h<=y+Math.max(14,player.vy*dt+5)&&player.vy>=0){
+    player.y=y-player.h;player.vy=0;player.onGround=true;
+   }
+  });
+  if(player.y>520){player.x=25;player.y=300;player.vy=0}
+  camera=Math.max(0,Math.min(player.x-250,maps[mode].finish-800));
+ }
+ coinsOnMap.forEach(c=>{
+  if(c.got)return;
+  const dx=(player.x+player.w/2)-c.x;
+  const dy=(player.y+player.h/2)-c.y;
+  if(Math.hypot(dx,dy)<27){
+   c.got=true;collected++;
+   data.coins+=maps[mode].reward;
+   save();
+   document.getElementById("gameStats").textContent=
+    "Coins collected: "+collected+" · Earned: "+(collected*maps[mode].reward)+" RICK Coins";
+  }
+ });
+ if(mode===1&&collected===25&&!completed){
+  completed=true;
+  data.coins+=maps[mode].bonus;
+  data.wins++;
+  save();
+  endGame("COIN RUSH COMPLETE! +50 bonus RICK Coins!");
+ }
+ if(mode!==1&&player.x>maps[mode].finish-80&&!completed){
+  completed=true;
+  data.coins+=maps[mode].bonus;
+  data.wins++;
+  save();
+  endGame(games[mode].name+" completed! +"+maps[mode].bonus+" bonus RICK Coins!");
+ }
+}
+function drawGame(){
+ ctx.fillStyle=maps[mode].background;ctx.fillRect(0,0,800,450);
+ if(mode===1){
+  ctx.fillStyle="#8bc77a";ctx.fillRect(0,0,800,450);
+  ctx.strokeStyle="#75b666";ctx.lineWidth=2;
+  for(let x=0;x<800;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,450);ctx.stroke()}
+  for(let y=0;y<450;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}
+  ctx.fillStyle="#333";ctx.font="18px Arial";ctx.fillText("TIME: "+Math.max(0,Math.ceil(coinRushTime))+"s",15,25);
+ }else{
+  ctx.fillStyle="#7dbd65";
+  ctx.fillRect(0,430,800,20);
+  platforms.forEach(p=>{
+   ctx.fillStyle=mode===2?"#a8a8bd":"#777";
+   ctx.fillRect(p[0]-camera,p[1],p[2],p[3]);
+   ctx.fillStyle="#b7d9a0";ctx.fillRect(p[0]-camera,p[1],p[2],5);
+  });
+  ctx.fillStyle="#333";ctx.font="16px Arial";
+  ctx.fillText(mode===2?"SKY TOWER":"CLASSIC OBBY",15,25);
+ }
+ coinsOnMap.forEach(c=>{
+  if(c.got)return;
+  const x=mode===1?c.x:c.x-camera;
+  ctx.beginPath();ctx.arc(x,c.y,10,0,Math.PI*2);
+  ctx.fillStyle="#ffcf28";ctx.fill();
+  ctx.strokeStyle="#d99c00";ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.fillText("$",x-4,c.y+4);
+ });
+ const px=mode===1?player.x:player.x-camera;
+ ctx.fillStyle="#edc18e";ctx.fillRect(px+5,player.y,20,15);
+ ctx.fillStyle="#2675bd";ctx.fillRect(px,player.y+15,player.w,15);
+ ctx.fillStyle="#30343b";ctx.fillRect(px+2,player.y+30,11,12);ctx.fillRect(px+17,player.y+30,11,12);
+ if(mode!==1){
+  ctx.fillStyle="#333";ctx.fillRect(maps[mode].finish-camera,160,5,245);
+  ctx.fillStyle="#fff";ctx.font="bold 16px Arial";ctx.fillText("FINISH",maps[mode].finish-camera-30,150);
+ }
+}
+function endGame(message){
+ gameRunning=false;
+ document.getElementById("gameMessage").textContent=message;
+ document.getElementById("gameStats").textContent=
+ "Coins collected: "+collected+" · Total balance: "+data.coins;
 }
 function exitGame(){
- running=false;
+ gameRunning=false;cancelAnimationFrame(raf);
  document.getElementById("gameScreen").style.display="none";
+ showPage("games");
 }
-function buildWorld(){
- running=false;
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x83c7ef);
- scene.fog=new THREE.Fog(0x83c7ef,50,130);
- camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;
- const canvas=document.getElementById("gameCanvas");
- canvas.innerHTML="";
- canvas.appendChild(renderer.domElement);
-
- scene.add(new THREE.HemisphereLight(0xffffff,0x66804a,2));
- const sun=new THREE.DirectionalLight(0xffffff,2);
- sun.position.set(10,30,15);
- sun.castShadow=true;
- scene.add(sun);
-
- const mat=(c)=>new THREE.MeshStandardMaterial({color:c});
- function block(x,y,z,w,h,d,color){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
-  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
-  scene.add(m);return m;
- }
- block(0,-.5,0,100,1,100,0x55a84e);
-
- // Classic stud-like ground details
- for(let x=-45;x<=45;x+=4){
-  for(let z=-45;z<=45;z+=4){
-   const stud=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.08,8),mat(0x6ab65d));
-   stud.position.set(x,.06,z);scene.add(stud);
-  }
- }
- // Obby platforms
- const platforms=[
-  [0,0,0,8,1,8,0x55a84e],
-  [0,1,-9,5,1,5,0x8e8e8e],
-  [5,2,-16,5,1,5,0x8e8e8e],
-  [-1,3,-23,5,1,5,0x8e8e8e],
-  [-7,4,-30,5,1,5,0x8e8e8e],
-  [0,5,-37,8,1,8,0x3d9b55]
- ];
- platforms.forEach(p=>block(...p));
-
- // Trees
- for(let i=0;i<22;i++){
-  let x=Math.random()*70-35,z=Math.random()*70-35;
-  if(Math.abs(z)<12&&Math.abs(x)<12)continue;
-  block(x,1,z,.8,2,.8,0x79502d);
-  block(x,2.7,z,3,2,3,0x228b42);
- }
-
- // Character
- player=new THREE.Group();
- const body=block(0,0,0,1,1.2,.55,data.color);
- body.position.set(0,1.5,0);player.add(body);
- const head=block(0,0,0,.85,.85,.85,0xffc58d);
- head.position.set(0,2.55,0);player.add(head);
- const legs=[];
- for(const s of [-1,1]){
-  const leg=block(0,0,0,.4,.8,.45,0x333c55);
-  leg.position.set(s*.25,.55,0);player.add(leg);legs.push(leg);
-  const arm=block(0,0,0,.35,1,.4,0xffc58d);
-  arm.position.set(s*.68,1.5,0);player.add(arm);
- }
- player.position.set(0,0,0);
- scene.add(player);
-
- // Golden collectibles
- coins=[];
- const locations=[
-  [0,1,-5],[0,2,-9],[5,3,-16],[-1,4,-23],
-  [-7,5,-30],[0,6,-37],[10,1,8],[-10,1,10],
-  [15,1,-5],[-15,1,-8]
- ];
- locations.forEach(p=>{
-  const c=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.16,20),mat(0xffcf30));
-  c.rotation.x=Math.PI/2;c.position.set(...p);
-  scene.add(c);coins.push(c);
- });
- vy=0;grounded=true;collectedThisGame=0;
- document.getElementById("gameCoins").textContent="0";
-}
-function startGame(){
- document.getElementById("gameIntro").style.display="none";
- running=true;
- data.visits++;
- save();
- animate();
-}
-function update(){
- if(!running)return;
- const speed=.15;
- if(keys.w||keys.arrowup)player.position.z-=speed;
- if(keys.s||keys.arrowdown)player.position.z+=speed;
- if(keys.a||keys.arrowleft)player.position.x-=speed;
- if(keys.d||keys.arrowright)player.position.x+=speed;
- if(keys[" "]&&grounded){vy=.24;grounded=false}
- vy-=.009;
- player.position.y+=vy;
-
- // Ground and platform landing
- let floor=0;
- const platforms=[
-  [0,0,0,8,8],
-  [0,1,-9,5,5],[5,2,-16,5,5],
-  [-1,3,-23,5,5],[-7,4,-30,5,5],[0,5,-37,8,8]
- ];
- for(const p of platforms){
-  const onPlatform=Math.abs(player.position.x-p[0])<p[3]/2 &&
-  Math.abs(player.position.z-p[2])<p[4]/2;
-  const top=p[1]+.5;
-  if(onPlatform&&player.position.y<=top&&player.position.y>=top-.4&&vy<=0){
-   floor=Math.max(floor,top);
-  }
- }
- if(player.position.y<=floor){
-  player.position.y=floor;vy=0;grounded=true;
- }
- // Respawn if player falls
- if(player.position.y < -12){
-  player.position.set(0,0,0);vy=0;
- }
- player.position.x=THREE.MathUtils.clamp(player.position.x,-45,45);
- player.position.z=THREE.MathUtils.clamp(player.position.z,-45,45);
-
- const target=new THREE.Vector3(player.position.x,player.position.y+4,player.position.z+8);
- camera.position.lerp(target,.1);
- camera.lookAt(player.position.x,player.position.y+1,player.position.z);
-
- coins.forEach(c=>{
-  if(!c.visible)return;
-  c.rotation.z+=.04;
-  if(player.position.distanceTo(c.position)<1.5){
-   c.visible=false;
-   collectedThisGame++;
-   document.getElementById("gameCoins").textContent=collectedThisGame;
-   data.collected++;
-   data.coins++;
-   save();
-  }
- });
-}
-function animate(){
- if(!running)return;
- requestAnimationFrame(animate);
- update();
- renderer.render(scene,camera);
-}
+function restartGame(){resetGame()}
 window.addEventListener("keydown",e=>{
- keys[e.key.toLowerCase()]=true;
- if(e.code==="Space")e.preventDefault();
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[e.key]=true;
 });
-window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
-window.addEventListener("resize",()=>{
- if(!camera||!renderer)return;
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+window.addEventListener("keyup",e=>keys[e.key]=false);
+
+/* LOAD AVATAR SETTINGS INTO CONTROLS */
+function loadAvatarControls(){
+ if(!data)return;
+ document.getElementById("skinColor").value=data.avatar.skin;
+ document.getElementById("shirtColor").value=data.avatar.shirt;
+ document.getElementById("pantsColor").value=data.avatar.pants;
+ document.getElementById("faceSelect").value=data.avatar.face;
+}
+document.getElementById("avatar").addEventListener("click",loadAvatarControls);
+document.querySelectorAll(".side-link").forEach(link=>{
+ link.addEventListener("click",()=>{
+  if(link.textContent.includes("Avatar"))loadAvatarControls();
+ });
 });
-
-window.go=go;
-window.openAuth=openAuth;
-window.closeAuth=closeAuth;
-window.register=register;
-window.logout=logout;
-window.setColor=setColor;
-window.setFace=setFace;
-window.saveAvatar=saveAvatar;
-window.buyItem=buyItem;
-window.saveSettings=saveSettings;
-window.comingSoon=comingSoon;
-window.launchGame=launchGame;
-window.exitGame=exitGame;
-window.startGame=startGame;
-
-gameCards();
-refresh();
 </script>
 </body>
 </html>
-
-create table public.one_letter_claims (
-  username text primary key
-    check (username ~ '^[A-Z]$'),
-  user_id uuid unique not null
-    references auth.users(id) on delete cascade,
-  claimed_at timestamptz default now()
-);
-
-alter table public.one_letter_claims enable row level security;
-
-create policy "Anyone can view claimed letters"
-on public.one_letter_claims
-for select
-using (true);
-
-create or replace function public.claim_one_letter(p_letter text)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  current_user_id uuid := auth.uid();
-  chosen_letter text := upper(trim(p_letter));
-  existing_count integer;
-begin
-  if current_user_id is null then
-    return jsonb_build_object(
-      'success', false,
-      'message', 'You must sign in first.'
-    );
-  end if;
-
-  if chosen_letter !~ '^[A-Z]$' then
-    return jsonb_build_object(
-      'success', false,
-      'message', 'Choose exactly one letter from A to Z.'
-    );
-  end if;
-
-  -- Serialize claims so two users cannot exceed the five-user limit.
-  perform pg_advisory_xact_lock(817263);
-
-  if exists (
-    select 1 from public.one_letter_claims
-    where user_id = current_user_id
-  ) then
-    return jsonb_build_object(
-      'success', false,
-      'message', 'You have already claimed a username.'
-    );
-  end if;
-
-  if exists (
-    select 1 from public.one_letter_claims
-    where username = chosen_letter
-  ) then
-    return jsonb_build_object(
-      'success', false,
-      'message', 'That letter has already been claimed.'
-    );
-  end if;
-
-  select count(*) into existing_count
-  from public.one_letter_claims;
-
-  if existing_count >= 5 then
-    return jsonb_build_object(
-      'success', false,
-      'message', 'All five one-letter usernames have been claimed.'
-    );
-  end if;
-
-  insert into public.one_letter_claims (username, user_id)
-  values (chosen_letter, current_user_id);
-
-  return jsonb_build_object(
-    'success', true,
-    'username', chosen_letter,
-    'message', 'Your RICKBLOX username has been claimed!'
-  );
-end;
-$$;
-
-revoke all on function public.claim_one_letter(text) from public;
-grant execute on function public.claim_one_letter(text) to authenticated;
-
-grant select on public.one_letter_claims to anon, authenticated;
-
